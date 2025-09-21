@@ -1464,6 +1464,9 @@ def infer_type_and_category(text):
         return "General", "General"
 
 # ------------------ API Endpoints ------------------
+@app.get("/")
+async def health():
+    return {"status": "running", "service": "FactSense AI"}
 @app.post("/verify")
 async def verify(req: VerifyRequest):
     """Smart verification endpoint with LLM-powered source detection"""
@@ -1691,5 +1694,6 @@ async def predict():
         }
     else:
         prediction = {"alert": False, "forecast": []}
+
 
     return {"clusters": clusters, "statistics": stats.copy(), "rumour_prediction": prediction}
